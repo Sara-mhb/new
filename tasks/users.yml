@@ -1,0 +1,22 @@
+---
+- name: Create application database users
+  community.mysql.mysql_user:
+    login_user: "{{ mysql_admin_user | default('root') }}"
+    login_password: "{{ mysql_admin_password }}"
+    login_host: "{{ _user.login_host | default('localhost') }}"
+    login_port: "{{ _user.login_port | default('3306') }}"
+    name: "{{ _user.name }}"
+    password: "{{ _user.password }}"
+    host: "{{ _user.host | default('localhost') }}"
+    priv: '_user.*:ALL'                                             #  all privs on databases
+    state: "{{ _user.state | default('present') }}"
+  loop: "{{ mysql_users }}"
+  loop_control:
+    loop_var: _user
+  when: mysql_users is defined
+  no_log: "{{ mysql_server_users_no_log | default(false) }}"        # Hide passwords from logs
+
+  tags:
+    - users
+    - db-users
+

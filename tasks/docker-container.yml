@@ -1,0 +1,13 @@
+---
+- name: install | Include docker container role
+
+  vars:
+    docker_container_base_dir: "{{ mysql_server_container_base_dir }}"
+    docker_container_files: "{{ _mysql_server_container_files }}"
+    docker_container_dirs: "{{ _mysql_server_container_dirs }}"
+    docker_container_recreate: "{{ _mysql_server_container_recreate }}"
+    docker_container: "{{ _mysql_server_container | ansible.builtin.combine(mysql_server_container, recursive=true) }}"
+  ansible.builtin.include_role:
+    name: "docker-container"
+  tags:
+    - install

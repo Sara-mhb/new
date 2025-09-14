@@ -1,0 +1,56 @@
+---
+# MySQL server user and group
+_mysql_server_user: mysql
+_mysql_server_group: mysql
+
+# MySQL container configuration
+_mysql_server_container:
+  state: 'started'
+  name: "{{ mysql_server_container_name }}"
+  image: "{{ mysql_server_container_image }}"
+  restart_policy: "unless-stopped"
+  env:
+    MYSQL_DATABASE: "{{ mysql_server_init_db | default(omit) }}"
+    MYSQL_USER: "{{ mysql_admin_user }}"
+    MYSQL_PASSWORD: "{{ mysql_admin_password | string }}"
+    MYSQL_ROOT_HOST: "%"
+    MYSQL_ROOT_PASSWORD: "1234"
+  networks:
+    - name: database_net
+  published_ports:
+    - '127.0.0.1:3306:3306'
+  recreate: "{{ mysql_server_container_recreate }}"
+  mounts:
+    - type: bind
+      read_only: false
+      source: "{{ mysql_server_container_base_dir }}/{{ mysql_server_container_name }}/config"
+      target: '/etc/mysql/conf.d'    #default config directory for mysql
+    - type: bind
+      read_only: false
+      source: "{{ mysql_server_container_base_dir }}/{{ mysql_server_container_name }}/data"
+      target: '/var/lib/mysql'      #default data directory for mysql
+
+# MySQL container configuration files
+_mysql_server_container_files:
+  - dest: "{{ mysql_server_container_base_dir }}/{{ mysql_server_container_name }}/config/my.cnf"
+    content: "{{ lookup('ansible.builtin.template', 'my.cnf.j2') }}"
+    owner: "{{ _mysql_server_user }}"
+    group: "{{ _mysql_server_group }}"
+    mode: '0600'
+
+# MySQL container directories
+_mysql_server_container_dirs:
+  - path: "{{ mysql_server_container_base_dir }}/{{ mysql_server_container_name }}/config"
+    owner: "{{ _mysql_server_user }}"
+    group: "{{ _mysql_server_group }}"
+    mode: '0770'
+  - path: "{{ mysql_server_container_base_dir }}/{{ mysql_server_container_name }}/data"
+    owner: "{{ _mysql_server_user }}"
+    group: "{{ _mysql_server_group }}"
+    mode: '0770'
+
+# MySQL container wait log message
+_mysql_server_container_wait_for_log: "ready for connections"
+
+# MySQL container image reference
+mysql_server_container_image: "{{ mysql_server_container_image_name }}:{{ mysql_server_container_image_tag }}"

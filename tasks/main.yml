@@ -1,0 +1,24 @@
+---
+- name: Loading variables
+  ansible.builtin.import_tasks: 
+    file: init.yml
+
+
+- name: Init | Load default container variables
+  ansible.builtin.include_vars: 
+    file: container.yml
+  tags:
+    - always
+    
+- name: Install | Include docker container role
+  ansible.builtin.include_tasks: 
+    file: docker-container.yml
+    
+
+# - ansible.builtin.include_tasks: 
+#     file: databases.yml
+
+    
+# - ansible.builtin.include_tasks: 
+#     file: users.yml
+

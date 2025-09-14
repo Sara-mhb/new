@@ -1,0 +1,21 @@
+[client]
+user = root
+password = {{ mysql_admin_password }}
+port = {{ mysql_port }}
+socket = /var/run/mysqld/mysqld.sock
+
+[mysql]
+user = root
+password = {{ mysql_admin_password }}
+port = {{ mysql_port }}
+
+
+[mysqld]
+bind-address = {{ mysql_bind_address }}
+port = {{ mysql_port }}
+socket = /var/run/mysqld/mysqld.sock
+datadir = {{ mysql_datadir }}
+max_connections = {{ mysql_max_connections | default(200) }}
+wait_timeout = {{ mysql_wait_timeout | default(28800) }}
+connect_timeout = {{ mysql_connect_timeout | default(30) }}
+

@@ -1,0 +1,23 @@
+---
+
+#    create database 
+- name: DB | Create application databases
+  community.mysql.mysql_db:
+    login_user: "{{ mysql_admin_user | default('root') }}"
+    login_password: "{{ mysql_admin_password }}"
+    name: "{{ item.name }}"
+    login_port: "{{ item.port | default('3306') }}"
+    state: present
+    check_implicit_admin: false
+    encoding: "{{ item.encoding | default('utf8mb4') }}"
+    collation: "{{ item.collation | default('utf8mb4_unicode_ci') }}"
+    connect_timeout : 30
+    login_host: "{{ item.login_host | default('localhost') }}"
+  loop: "{{ mysql_databases }}"
+  loop_control:
+    loop_var: item
+
+  tags:
+    - db
+    - databases
+

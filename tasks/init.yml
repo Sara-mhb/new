@@ -1,0 +1,22 @@
+---
+  
+
+- name:  Load default container variables
+  ansible.builtin.include_vars: container.yml
+  tags:
+    - always
+
+- name:  Merge docker container variables
+  ansible.builtin.set_fact:
+    mysql_server_container_final: "{{ _mysql_server_container | ansible.builtin.combine(mysql_server_container, recursive=true) }}"
+  tags:
+    - always
+
+- name:  Set docker container variables
+  ansible.builtin.set_fact:
+    mysql_server_container_recreate: true
+  tags:
+    - never
+    - recreate
+
+

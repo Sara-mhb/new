@@ -1,0 +1,65 @@
+---
+# mysql server major and minor version.
+mysql_server_major_version: 9
+mysql_server_minor_version: 4-rootless-2
+
+##############################################################################
+##################### Docker Base Installation Variables
+##############################################################################
+# mysql server container image tag or version.
+mysql_server_container_image_name: "artifacts.devops.vasl/mysql"
+mysql_server_container_image_tag: "9.4-rootless-2"
+
+##############  docker_container_base_dir   ###########################
+# the container base directory to store configs 
+mysql_server_container_base_dir: "/mnt/containers"
+mysql_server_container_recreate: false
+
+mysql_server_container:   # parameters  mabye needs remove later
+  - state: started
+    port: 3306
+    encoding: 'utf8mb4'
+    collation: 'utf8mb4_unicode_ci'
+
+mysql_server_container_name: "mysql-server"
+
+# MySQL connection settings
+mysql_port: "3306"
+mysql_bind_address: "127.0.0.1" 
+mysql_wait_timeout: "28800"
+mysql_connect_timeout: 30
+# MySQL admin credentials
+# The default root user installed by mysql - almost always root
+mysql_admin_user: root
+mysql_admin_password: "12345"
+mysql_admin_home: /root
+
+
+
+#   MySQL configuration defaults
+#   defaults file for Sql
+mysql_server_python_library: [mysql-server, mysql-client, python3-pymysql]
+
+mysql_enabled_on_startup: true
+
+
+# Application databases and users lists (empty by default)
+#########################  Database configuration  ########################
+mysql_databases: []
+mysql_server_users_no_log: false
+mysql_max_connections: 200
+
+#    User configuration  
+mysql_users: []
+#   - name: "app_user"
+#     password: "secure_password"
+#     host: "localhost"
+#     state: "present"
+#   - name: "readonly_user"
+#     password: "readonly_pass"
+#     host: "%"
+#     state: "present"
+# mysql_log_file_group: mysql
+#mysql_server_users_privs: []
+#   login_host: # defaults to 'localhost'
+
